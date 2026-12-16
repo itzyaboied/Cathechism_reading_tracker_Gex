@@ -1,0 +1,20 @@
+{
+  "name": "ccc-reading-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tracks your reading progress through the Catechism of the Catholic Church on vatican.va.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs",
+    "zip": "npm run build && node scripts/zip.mjs"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@types/chrome": "^0.3.10",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}
