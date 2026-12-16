@@ -36,4 +36,5 @@ It does not read or record any other website.
 
 ## Contact
 
-Questions about this policy: [add your support email or URL here].
+Questions about this policy: open an issue at
+https://github.com/itzyaboied/Cathechism_reading_tracker_Gex/issues
