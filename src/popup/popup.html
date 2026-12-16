@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catechism Reading Tracker</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <h1>Catechism Reading Tracker</h1>
+    </header>
+
+    <main>
+      <section class="progress" aria-labelledby="progress-label">
+        <div class="progress-top">
+          <span id="pct" class="pct">0%</span>
+          <span id="progress-label" class="count">Loading…</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="progress-label">
+          <div id="fill" class="fill"></div>
+        </div>
+        <p id="toc-hint" class="hint" hidden>
+          Open the Table of Contents once so the tracker can learn all the sections.
+        </p>
+      </section>
+
+      <section class="next-card" aria-labelledby="next-kicker">
+        <p id="next-kicker" class="kicker">Continue reading</p>
+        <p id="next-title" class="next-title"></p>
+        <div class="next-actions">
+          <button id="next-open" type="button" class="primary">Open</button>
+          <button id="toc-open" type="button" class="ghost">Table of Contents</button>
+        </div>
+      </section>
+
+      <section class="recent" aria-labelledby="recent-label">
+        <h2 id="recent-label">Recently read</h2>
+        <ol id="recent-list" class="list"></ol>
+        <p id="recent-empty" class="empty" hidden>
+          Nothing yet. Open any section of the Catechism on vatican.va and your progress is saved here
+          automatically.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <button id="export" type="button" class="link">Export</button>
+      <button id="import" type="button" class="link">Import</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden />
+      <button id="reset" type="button" class="link danger">Reset</button>
+      <span id="toast" class="toast" role="status" aria-live="polite"></span>
+    </footer>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
