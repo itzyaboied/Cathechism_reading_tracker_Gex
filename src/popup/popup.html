@@ -9,9 +9,18 @@
   <body>
     <header class="head">
       <h1>Catechism Reading Tracker</h1>
+      <div class="tabs" role="tablist" aria-label="Book">
+        <button id="tab-ccc" type="button" role="tab" aria-controls="pane-ccc" aria-selected="true">
+          Catechism
+        </button>
+        <button id="tab-comp" type="button" role="tab" aria-controls="pane-comp" aria-selected="false">
+          Compendium
+        </button>
+      </div>
     </header>
 
-    <main>
+    <!-- Catechism of the Catholic Church -->
+    <main id="pane-ccc" role="tabpanel" aria-labelledby="tab-ccc">
       <section class="progress" aria-labelledby="progress-label">
         <div class="progress-top">
           <span id="pct" class="pct">0%</span>
@@ -20,6 +29,7 @@
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="progress-label">
           <div id="fill" class="fill"></div>
         </div>
+        <p id="ccc-notes" class="notes-line" hidden></p>
         <p id="toc-hint" class="hint" hidden>
           Open the Table of Contents once so the tracker can learn all the sections.
         </p>
@@ -30,7 +40,7 @@
         <p id="next-title" class="next-title"></p>
         <div class="next-actions">
           <button id="next-open" type="button" class="primary">Open</button>
-          <button id="toc-open" type="button" class="ghost">Table of Contents</button>
+          <button id="toc-open" type="button" class="ghost">Open the Catechism ↗</button>
         </div>
       </section>
 
@@ -40,6 +50,40 @@
         <p id="recent-empty" class="empty" hidden>
           Nothing yet. Open any section of the Catechism on vatican.va and your progress is saved here
           automatically.
+        </p>
+      </section>
+    </main>
+
+    <!-- Compendium of the Catechism -->
+    <main id="pane-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+      <section class="progress" aria-labelledby="comp-label">
+        <div class="progress-top">
+          <span id="comp-pct" class="pct">0%</span>
+          <span id="comp-label" class="count">Loading…</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="comp-label">
+          <div id="comp-fill" class="fill"></div>
+        </div>
+      </section>
+
+      <section class="next-card" aria-labelledby="comp-kicker">
+        <p id="comp-kicker" class="kicker">Continue reading</p>
+        <p id="comp-title" class="next-title"></p>
+        <div class="next-actions">
+          <button id="comp-resume" type="button" class="primary">Resume</button>
+          <button id="comp-open" type="button" class="ghost">Open the Compendium ↗</button>
+        </div>
+        <p id="comp-notes" class="notes-line" hidden></p>
+      </section>
+
+      <section class="how" aria-labelledby="how-label">
+        <h2 id="how-label">How questions are counted</h2>
+        <p class="hint">
+          The Compendium is one long page, so questions are counted one at a time as you read them on
+          screen. Scrolling quickly past doesn't count. Already read some? Click the – button next to
+          any question to mark it done (click again to undo). Use the pencil beside a question for notes
+          on it, or <em>General notes</em> at the top right for everything else. Writing it down helps
+          you remember.
         </p>
       </section>
     </main>

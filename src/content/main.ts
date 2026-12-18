@@ -1,14 +1,22 @@
+import { COMPENDIUM_PATH } from '../shared/compendium';
 import { canonicalPath, isIndexPath, isReadingPath } from '../shared/url';
+import { initCatechismNotes } from './catechism-notes';
+import { initCompendiumPage } from './compendium';
 import { initIndexPage } from './index-page';
 import { initReadingPage } from './reading-page';
 
 function main(): void {
-  const path = canonicalPath(location.href);
   try {
+    if (location.pathname.toLowerCase() === COMPENDIUM_PATH.toLowerCase()) {
+      void initCompendiumPage().catch(report);
+      return;
+    }
+    const path = canonicalPath(location.href);
     if (isIndexPath(path)) {
       void initIndexPage().catch(report);
     } else if (isReadingPath(path)) {
       void initReadingPage(path).catch(report);
+      void initCatechismNotes().catch(report);
     }
     // Help, glossary, concordances, word lists, etc. are intentionally ignored.
   } catch (err) {

@@ -1,7 +1,7 @@
 {
   "name": "ccc-reading-tracker",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tracks your reading progress through the Catechism of the Catholic Church on vatican.va.",
   "type": "module",
   "scripts": {
