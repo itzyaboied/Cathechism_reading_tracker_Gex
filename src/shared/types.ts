@@ -28,7 +28,10 @@ export interface TocSnapshot {
 
 export interface ExportFile {
   format: 'ccc-reading-tracker';
-  version: 1;
+  /** 1 = Catechism only; 2 adds the Compendium. */
+  version: 1 | 2;
   exportedAt: number;
   history: ReadHistory;
+  compendium?: unknown;
+  notes?: unknown;
 }

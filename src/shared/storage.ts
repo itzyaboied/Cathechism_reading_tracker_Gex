@@ -1,3 +1,5 @@
+import { sanitizeCompendium, type CompendiumProgress } from './compendium';
+import { sanitizeNotes, type Notes } from './notes';
 import type { ExportFile, ReadEntry, ReadHistory, TocSnapshot } from './types';
 import { isReadingPath, normalizePath } from './url';
 
@@ -46,8 +48,8 @@ export async function setToc(toc: TocSnapshot): Promise<void> {
   await chrome.storage.local.set({ [TOC_KEY]: toc });
 }
 
-export function buildExport(history: ReadHistory): ExportFile {
-  return { format: 'ccc-reading-tracker', version: 1, exportedAt: Date.now(), history };
+export function buildExport(history: ReadHistory, compendium: CompendiumProgress, notes: Notes): ExportFile {
+  return { format: 'ccc-reading-tracker', version: 2, exportedAt: Date.now(), history, compendium, notes };
 }
 
 function clampProgress(n: unknown): number {
@@ -55,9 +57,27 @@ function clampProgress(n: unknown): number {
   return Math.max(0, Math.min(100, Math.round(v)));
 }
 
-/** Validate an imported file and return a sanitized history map. Throws on bad input. */
-export function parseImport(text: string): ReadHistory {
+export interface ImportResult {
+  history: ReadHistory;
+  compendium: CompendiumProgress | null;
+  notes: Notes | null;
+}
+
+/** Validate an imported file (v1 or v2) and return sanitized data. Throws on bad input. */
+export function parseImport(text: string): ImportResult {
   const parsed: unknown = JSON.parse(text);
+  const compendium =
+    parsed && typeof parsed === 'object' && 'compendium' in parsed
+      ? sanitizeCompendium((parsed as { compendium: unknown }).compendium)
+      : null;
+  const notes =
+    parsed && typeof parsed === 'object' && 'notes' in parsed
+      ? sanitizeNotes((parsed as { notes: unknown }).notes)
+      : null;
+  return { history: parseHistory(parsed), compendium, notes };
+}
+
+function parseHistory(parsed: unknown): ReadHistory {
   const source =
     parsed && typeof parsed === 'object' && 'history' in parsed
       ? (parsed as { history: unknown }).history

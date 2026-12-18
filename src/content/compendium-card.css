@@ -1,0 +1,180 @@
+:host {
+  all: initial;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  font: 13px/1.35 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+.card {
+  --accent: #7a1f2b;
+  --gold: #b8862b;
+  --bg: #fffaf0;
+  --fg: #2b1d14;
+  --muted: #7c6a58;
+  --track: #eadfca;
+  width: 260px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--track);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgb(43 29 20 / 0.18);
+  overflow: hidden;
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+.card:hover,
+.card:focus-within {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    --accent: #e0a3a9;
+    --gold: #e2b866;
+    --bg: #221a15;
+    --fg: #f3e9da;
+    --muted: #b8a58f;
+    --track: #3d3029;
+  }
+}
+
+.bar {
+  height: 4px;
+  background: var(--track);
+}
+.fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 0.4s ease;
+}
+
+.body {
+  padding: 8px 10px 10px;
+  display: grid;
+  gap: 6px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.qnum {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.meter {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+  overflow: hidden;
+  min-width: 30px;
+}
+.meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.9s linear;
+}
+.state {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.card[data-state='read'] .state {
+  color: var(--gold);
+  font-weight: 600;
+}
+.card[data-state='reading'] .state {
+  color: var(--accent);
+}
+
+.overall {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  gap: 6px;
+}
+button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button[hidden] {
+  display: none;
+}
+.resume {
+  margin-left: auto;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.resume:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+.min {
+  border: 0;
+  color: var(--muted);
+  padding: 0 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Collapsed: a small percentage pill. */
+.pill {
+  display: none;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.card.collapsed {
+  width: auto;
+}
+.card.collapsed .body {
+  display: none;
+}
+.card.collapsed .pill {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .meter-fill,
+  .card {
+    transition: none;
+  }
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}
