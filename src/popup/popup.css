@@ -170,6 +170,25 @@ main[hidden] {
   display: flex;
   gap: 8px;
 }
+/* Site-access notice */
+.access {
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.access[hidden] {
+  display: none;
+}
+.access-title {
+  margin: 0;
+  font-weight: 600;
+}
+.access .hint {
+  margin: 4px 0 8px;
+}
+
 .primary {
   background: var(--accent);
   color: var(--accent-fg);
@@ -253,6 +272,27 @@ h2 {
 }
 
 /* Footer */
+/* Glossary setting */
+.setting {
+  padding: 4px 16px 0;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.switch input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+.setting .hint {
+  margin: 2px 0 0 23px;
+}
+
 .foot {
   display: flex;
   align-items: center;

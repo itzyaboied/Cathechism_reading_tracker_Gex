@@ -19,6 +19,17 @@
       </div>
     </header>
 
+    <!-- Shown when Chrome only runs the extension after a click (site access withheld). -->
+    <section id="access" class="access" hidden>
+      <p class="access-title">The tracker only runs when you click it</p>
+      <p class="hint">
+        Chrome's site access for this extension is set to "on click", so progress, notes and word
+        definitions don't start until you click the icon. Allow it on the Catechism and Compendium
+        pages to have it work as soon as you open them.
+      </p>
+      <button id="access-allow" type="button" class="primary">Allow on these pages</button>
+    </section>
+
     <!-- Catechism of the Catholic Church -->
     <main id="pane-ccc" role="tabpanel" aria-labelledby="tab-ccc">
       <section class="progress" aria-labelledby="progress-label">
@@ -87,6 +98,14 @@
         </p>
       </section>
     </main>
+
+    <div class="setting">
+      <label class="switch">
+        <input id="glossary-toggle" type="checkbox" checked />
+        <span>Underline harder words</span>
+      </label>
+      <p class="hint">Click an underlined word on the page to see what it means.</p>
+    </div>
 
     <footer class="foot">
       <button id="export" type="button" class="link">Export</button>

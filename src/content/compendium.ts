@@ -9,10 +9,10 @@ import {
   type CompendiumProgress,
 } from '../shared/compendium';
 import { cleanText } from '../shared/progress';
+import { getPrefs, updatePrefs } from '../shared/prefs';
 import { initNotes } from './notes';
 import cardCss from './compendium-card.css?inline';
 
-const PREFS_KEY = 'cccPrefs';
 const TICK_MS = 1_000;
 /** Longest gap credited for one tick (guards against sleep/suspend jumps). */
 const MAX_TICK_CREDIT_MS = 1_500;
@@ -342,14 +342,11 @@ export async function initCompendiumPage(): Promise<void> {
     onCollapse: (c) => {
       collapsed = c;
       card.setCollapsed(c);
-      void chrome.storage.local.set({ [PREFS_KEY]: { compendiumCardCollapsed: c } }).catch(() => {});
+      void updatePrefs({ compendiumCardCollapsed: c }).catch(() => {});
     },
   });
   void (async () => {
-    const prefs = (await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] as
-      | { compendiumCardCollapsed?: boolean }
-      | undefined;
-    collapsed = prefs?.compendiumCardCollapsed === true;
+    collapsed = (await getPrefs()).compendiumCardCollapsed === true;
     card.setCollapsed(collapsed);
   })().catch(() => {});
 

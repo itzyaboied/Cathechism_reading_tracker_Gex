@@ -30,6 +30,10 @@ If you write notes (on a Compendium question, on a Catechism paragraph, or gener
 the text you type is saved in your browser so it is there next time. Notes are never sent anywhere. They
 are included when you use Export, and they are deleted if you uninstall the extension.
 
+Word definitions come from a glossary built into the extension. Looking up a word happens
+entirely on your device. Which words you look up is not recorded or sent anywhere. The only
+related thing saved is whether you have switched word underlines on or off.
+
 ## Where it is stored
 
 All data is stored only in your browser on your own device. The extension has no server.
