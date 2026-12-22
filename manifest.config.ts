@@ -1,10 +1,6 @@
 import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from './package.json';
-
-const MATCHES = [
-  'https://www.vatican.va/archive/ENG0015/*',
-  'https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html*',
-];
+import { SITE_MATCHES } from './src/shared/url';
 
 export default defineManifest({
   manifest_version: 3,
@@ -32,7 +28,7 @@ export default defineManifest({
   },
   content_scripts: [
     {
-      matches: MATCHES,
+      matches: SITE_MATCHES,
       js: ['src/content/main.ts'],
       run_at: 'document_idle',
     },

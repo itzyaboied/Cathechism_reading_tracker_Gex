@@ -10,6 +10,7 @@ import {
   type CompendiumProgress,
 } from '../shared/compendium';
 import { NOTES_KEY, countNotes, getNotes, mergeNotes, setNotes, type Notes } from '../shared/notes';
+import { getPrefs, updatePrefs } from '../shared/prefs';
 import { computeNextUp, computeStats, relativeTime } from '../shared/progress';
 import {
   HISTORY_KEY,
@@ -22,7 +23,7 @@ import {
   setHistory,
 } from '../shared/storage';
 import type { ReadHistory, TocSnapshot } from '../shared/types';
-import { INDEX_URL, urlForPath } from '../shared/url';
+import { INDEX_URL, SITE_MATCHES, urlForPath } from '../shared/url';
 
 type Book = 'ccc' | 'comp';
 const RECENT_LIMIT = 20;
@@ -69,6 +70,9 @@ const els = {
   importBtn: $<HTMLButtonElement>('import'),
   importFile: $<HTMLInputElement>('import-file'),
   resetBtn: $<HTMLButtonElement>('reset'),
+  glossaryToggle: $<HTMLInputElement>('glossary-toggle'),
+  access: $('access'),
+  accessAllow: $<HTMLButtonElement>('access-allow'),
   toast: $('toast'),
 };
 
@@ -236,7 +240,32 @@ function disarmReset(): void {
   els.resetBtn.textContent = 'Reset';
 }
 
+/**
+ * If the user (or a Chrome setting) limited this extension to "on click", the content script
+ * only runs after the icon is clicked. Offer to restore automatic access to our two sites.
+ */
+async function checkSiteAccess(): Promise<void> {
+  const granted = await chrome.permissions.contains({ origins: SITE_MATCHES });
+  els.access.hidden = granted;
+}
+
+async function allowSiteAccess(): Promise<void> {
+  const granted = await chrome.permissions.request({ origins: SITE_MATCHES });
+  els.access.hidden = granted;
+  if (!granted) {
+    toast('Not allowed. You can change this in the extension’s Site access setting.');
+    return;
+  }
+  toast('Allowed. The tracker now runs as soon as you open these pages.');
+  // Reload an open Catechism/Compendium tab so the tracker starts there right away.
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab?.id !== undefined && tab.url?.startsWith('https://www.vatican.va/')) await chrome.tabs.reload(tab.id);
+}
+
 function wireEvents(): void {
+  els.accessAllow.addEventListener('click', () => {
+    allowSiteAccess().catch((err: unknown) => toast(`Could not change site access: ${String(err)}`));
+  });
   els.tabCcc.addEventListener('click', () => selectBook('ccc'));
   els.tabComp.addEventListener('click', () => selectBook('comp'));
   // Arrow keys move between tabs (WAI-ARIA tabs pattern).
@@ -300,6 +329,15 @@ function wireEvents(): void {
     })().catch((err: unknown) => toast(`Reset failed: ${String(err)}`));
   });
 
+  els.glossaryToggle.addEventListener('change', () => {
+    void updatePrefs({ glossary: els.glossaryToggle.checked }).catch((err: unknown) =>
+      toast(`Could not save: ${String(err)}`),
+    );
+  });
+  void getPrefs().then((p) => {
+    els.glossaryToggle.checked = p.glossary !== false;
+  });
+
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && (HISTORY_KEY in changes || TOC_KEY in changes || COMPENDIUM_KEY in changes || NOTES_KEY in changes)) {
       void refresh();
@@ -308,5 +346,6 @@ function wireEvents(): void {
 }
 
 wireEvents();
+checkSiteAccess().catch(() => {});
 if (IS_TAB) toast('Choose Import to load a backup file.');
 refresh().catch((err: unknown) => toast(`Could not load progress: ${String(err)}`));

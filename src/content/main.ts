@@ -2,13 +2,15 @@ import { COMPENDIUM_PATH } from '../shared/compendium';
 import { canonicalPath, isIndexPath, isReadingPath } from '../shared/url';
 import { initCatechismNotes } from './catechism-notes';
 import { initCompendiumPage } from './compendium';
+import { initGlossary } from './glossary';
 import { initIndexPage } from './index-page';
 import { initReadingPage } from './reading-page';
 
 function main(): void {
   try {
     if (location.pathname.toLowerCase() === COMPENDIUM_PATH.toLowerCase()) {
-      void initCompendiumPage().catch(report);
+      // The glossary runs after the page's own buttons are placed, so it never splits them.
+      void initCompendiumPage().then(initGlossary).catch(report);
       return;
     }
     const path = canonicalPath(location.href);
@@ -16,7 +18,7 @@ function main(): void {
       void initIndexPage().catch(report);
     } else if (isReadingPath(path)) {
       void initReadingPage(path).catch(report);
-      void initCatechismNotes().catch(report);
+      void initCatechismNotes().then(initGlossary).catch(report);
     }
     // Help, glossary, concordances, word lists, etc. are intentionally ignored.
   } catch (err) {

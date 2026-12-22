@@ -32,6 +32,12 @@ A zero-backend Manifest V3 Chrome extension that tracks your reading progress th
   keyed by the CCC paragraph number, which is unique across the Catechism. *General notes*
   is one shared notebook, available on every Catechism and Compendium page. Footnotes are
   skipped because their numbers sit inside links.
+- **Word definitions**: about 330 harder words and Church terms (e.g. *admixture*, *albeit*,
+  *communion* in its Church meaning) get a dotted underline, once per paragraph. Clicking one
+  opens a small rounded pop-up with the definition. Any other glossary word inside a definition
+  is a link to its own entry (with a back button), and inflected forms map to their base word
+  (*decreed* → *decree*). The glossary is built in (`src/shared/glossary-data.ts`), so it works
+  offline and sends nothing anywhere. It can be switched off in the popup.
 - **Popup**: *Catechism* / *Compendium* tabs, each with its percentage, a continue/resume
   card and an *Open the Catechism ↗* / *Open the Compendium ↗* button. The Catechism tab
   also lists the 20 most recent sections. Export / Import cover both books, and Reset
@@ -70,7 +76,7 @@ Keys are canonicalized to the form `/archive/ENG0015/__P2.HTM`.
 | `cccToc` | `{ items: {path, title}[], capturedAt }` (TOC order, used for % and "next") |
 | `cccCompendium` | `{ read: {q: ts}, partial: {q: ms}, lastQuestion, lastVisited, total }` |
 | `cccNotes` | `{ questions: {q: {text, updatedAt}}, paragraphs: {cccNo: {text, updatedAt}}, general: [{id, title, text, updatedAt}], activeSectionId }` |
-| `cccPrefs` | UI preferences (Compendium card minimized, general notes open) |
+| `cccPrefs` | UI preferences (Compendium card minimized, general notes open, word underlines on/off) |
 
 A `read` status is never downgraded automatically, and `scrollProgress` only increases.
 The only exception is the explicit *Mark unread* button.
@@ -99,6 +105,8 @@ src/content/index-page.ts
 src/content/compendium.ts  per-question time-in-view tracking on the Compendium page
 src/content/notes.ts       margin notes (left) and general notes (top right), for either book
 src/content/catechism-notes.ts   finds numbered CCC paragraphs and attaches notes
+src/content/glossary.ts    underlines glossary words and shows the definition pop-up
+src/shared/glossary-data.ts      the built-in glossary (edit here to add words)
 src/popup/                 popup.html / .ts / .css
 src/background/service-worker.ts   badge only, stateless
 scripts/                   icon generator, zip packager

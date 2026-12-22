@@ -7,6 +7,7 @@ import {
   type NoteScope,
   type Notes,
 } from '../shared/notes';
+import { getPrefs, updatePrefs } from '../shared/prefs';
 import notesCss from './notes.css?inline';
 
 export interface NoteTarget {
@@ -45,7 +46,6 @@ export const CATECHISM_NOTES: NotesOptions = {
   placeholder: 'What stood out? A thought, a question, a line to remember…',
 };
 
-const PREFS_KEY = 'cccPrefs';
 const SAVE_DELAY_MS = 400;
 const NOTE_BTN = 'ccc-rt-note';
 const MEMORY_HINT = 'Writing it down helps you remember.';
@@ -416,8 +416,7 @@ export async function initNotes(targets: NoteTarget[], opts: NotesOptions = COMP
     if (isOpen) renderSection();
     if (persist) {
       void (async () => {
-        const prefs = ((await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] ?? {}) as Record<string, unknown>;
-        await chrome.storage.local.set({ [PREFS_KEY]: { ...prefs, generalNotesOpen: isOpen } });
+        await updatePrefs({ generalNotesOpen: isOpen });
       })().catch(() => {});
     }
   }
@@ -446,7 +445,7 @@ export async function initNotes(targets: NoteTarget[], opts: NotesOptions = COMP
   }
   window.addEventListener('resize', fitPanel, { passive: true });
 
-  const prefs = ((await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] ?? {}) as { generalNotesOpen?: boolean };
+  const prefs = await getPrefs();
   setPanelOpen(prefs.generalNotesOpen === true, false);
 
   // ==== Sync with other tabs / popup (import, reset) =========================================

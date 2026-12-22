@@ -1,0 +1,138 @@
+:host {
+  all: initial;
+  color-scheme: light dark;
+  --accent: #7a1f2b;
+  --gold: #b8862b;
+  --bg: #fffaf0;
+  --fg: #2b1d14;
+  --muted: #7c6a58;
+  --line: #e6d9c2;
+  --chip: #f4e7cc;
+}
+@media (prefers-color-scheme: dark) {
+  :host {
+    --accent: #e3a6ad;
+    --gold: #e2b866;
+    --bg: #221a15;
+    --fg: #f3e9da;
+    --muted: #b8a58f;
+    --line: #3d3029;
+    --chip: #3a2d22;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+.pop {
+  position: absolute;
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgb(43 29 20 / 0.18);
+  padding: 10px 14px 12px;
+  animation: pop-in 0.14s ease-out;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.word {
+  font: 600 17px/1.25 Georgia, 'Times New Roman', serif;
+  color: var(--accent);
+}
+.pos {
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.close,
+.back {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
+  flex: none;
+  align-self: center;
+}
+.close {
+  margin-left: auto;
+  font-size: 19px;
+}
+.back {
+  font-size: 15px;
+  margin-left: -6px;
+}
+.close:hover,
+.back:hover {
+  background: var(--chip);
+  color: var(--fg);
+}
+.close:focus-visible,
+.back:focus-visible,
+.xref:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.from {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tag {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.def {
+  margin: 6px 0 0;
+}
+.xref {
+  display: inline;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 2px;
+  border-radius: 3px;
+}
+.xref:hover {
+  background: var(--chip);
+}
